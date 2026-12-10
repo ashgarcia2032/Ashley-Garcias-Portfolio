@@ -1,0 +1,174 @@
+*{
+    box-sizing: border-box;
+}
+/*I want the background to look similar to the other pages with the photot in the background.*/
+.background {
+    background-image: url("../assets/myimg/Bg.jpg");
+    background-attachment: fixed;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    padding: 20px 0;
+}
+/*I want this to be a strip on the top of the page. This color: #2F170*/
+
+.header {
+    width: 100%;
+    background-color: #2F170F;
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+/*
+these are general styling rules. I want the body to contain sections floating inside of it, */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    background-color: #2F170F
+}
+
+p {
+    font-family: Arial, Helvetica, sans-serif;
+    text-decoration: none;
+}
+
+.center {
+    text-align: center
+}
+/*We're adding .text so that the section text on the arg and mex sections is the cream color.*/
+.text {
+    color: #e6a756
+}
+
+a {
+    color: #d1d4d7;
+    text-decoration: none;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-size: 26px;
+    color: #e6a756;
+    text-transform: uppercase;
+}
+
+h2 {
+    font-size: 26px;
+    color: #2F170F;
+    text-align: center;
+    margin: 0;
+    text-transform: uppercase;
+}
+
+/*Here are my menu styles for the first top strip and second anchor strip.*/
+.menu{
+    color: #d1d4d7;
+    font-size: 16px;
+    padding: .5px
+}
+
+.titlemenu {
+    color: #e6a756;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 30px;
+    font-weight: bold;
+    margin: 0;
+    padding: 10PX;
+}
+/*combining these two helps me do general styling rules and then changing the specifics on each one. */
+.homemenu, .pagemenu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    text-transform: uppercase;
+}
+
+.homemenu {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.pagemenu {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 20px;
+    justify-content: center;
+    background-color: burlywood;
+}
+
+.menustyle{
+    color: #2F170F;
+    font-family: Arial, Helvetica, sans-serif;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/*Create a section that will contain all my argentina content with image to the left and text to the right and a 2px gap*/
+.section {
+    display: flex;
+    gap: 10px;
+    width: 90%;
+    margin: 40px auto;
+    align-items: stretch;
+}
+
+.argmex {
+    flex: 1;
+    min-width: 0;
+    background-color: rgba(47, 23, 15, 0.91);
+    padding: 20px
+}
+
+.imgbox {
+    flex: 1;
+    min-width: 0;
+    position: relative;
+    overflow: hidden
+}
+
+.img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+/*This rectangular or sqaure box is going to contain the tableau table and a text box next to it.*/
+.table {
+    width: 600px;
+    max-width: 90%;
+    margin: 60px auto;
+    background-color: #e6a756;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+#tableauChart {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+}
+
+/*A box that let's me embed the trivia game. Make sure it's a different color from the other boxes.*/
+.game {
+    width: 90%;
+    height: auto;
+    margin: 60px auto;
+    padding: 20px;
+    background-color: rgba(245, 245, 245, 0.91); 
+}
+/*I want this to be a strip on the bottom of the page. This color: #2F170F*/
+.footer {
+    width: 100%;
+    background-color: #2F170F;
+    color: white;
+    padding: 25px;
+    text-align: center
+}
+

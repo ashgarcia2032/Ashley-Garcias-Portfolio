@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <title>Title</title>
+        <link rel="stylesheet" href="css/mystyles2.css">
+    </head>
+    <body>
+        <div class=" homemenu header">
+            <p class="titlemenu">My Heritage</p>
+            <span class="menu">
+            <a href="index.html">Homepage |</a>
+            <a href="resume.html">Resume |</a>
+            <a href="heritage.html">Heritage</a>
+            </span>
+        </div>
+        <div class="pagemenu">
+            <h2 class="menustyle">EXPLORE THIS PAGE</h2>
+            <span class="menustyle">
+                <a class="menustyle" href="#about">About</a> |
+                <a class="menustyle" href="#arg">Argentina</a> |
+                <a class="menustyle" href="#mex">Mexico</a> |
+                <a class="menustyle" href="#vid">Videos</a> |
+                <a class="menustyle" href="#comp">Comparison</a> |
+                <a class="menustyle" href="#game">Triva Game</a>
+            </span>
+        </div>
+        <div class="background">
+            <section class="game" id="about">
+                <h2 class="arg">About</h2>
+                <p class="center">Welcome! I wanted to use this page to talk a bit about my family heritage. Both my parents are immigrants. My mother is from Argentina and my father is from Mexico. Both of these places are very dear to my heart. So I decided to use the page as a way to share some information on these beautiful countries. Hope you have fun!</p>
+            </section>
+            <section class="section" id="arg">
+                <div class="argmex">
+                    <h1>Argentina</h1>
+                    <p class="text">Argentina is a beautiful country located in South America, known for its rich culture, breathtaking landscapes, and passion for soccer.</p>
+                    <ul class="text">
+                        <li>Capital: Buenos Aires.</li>
+                        <li>Population: 45.9 million people. (2025 estimate)</li>
+                        <li>Famous Landmarks: Iguazú Falls, the Perito Moreno Glacier, and the Obelisk in Buenos Aires.</li>
+                        <li>Popular Foods: Asado (barbecued meat), empanadas, and dulce de leche.</li>
+                        <li>Famous People: Lionel Messi, Diego Maradona,and Pope Francis.</li>
+                    </ul>
+                    <p class="text">For more information check the video section!</p>
+                </div>
+                <div class="imgbox argmex">
+                    <img class="img" src="assets/myimg/Arglandscape.jpg" alt="Image of Mate.">
+                </div>
+            </section>
+            <section class="section" id="mex">
+                <div class="imgbox argmex">
+                    <img class="img" src="assets/myimg/Mexlandscape.jpg" alt="Image of Mate.">
+                </div>
+                <div class="argmex">
+                    <h1>Mexico</h1>
+                    <p class="text">Mexico is a vibrant country located in North America, celebrated for its colorful traditions, fascinating history, and delicious cuisine.</p>
+                    <ul class="text">
+                        <li>Capital: Mexico City</li>
+                        <li>Population: 131.9 million people.(2025 estimate)</li>
+                        <li>Famous Landmarks: Chichén Itzá, the ancient city of Teotihuacán, and the Palacio de Bellas Artes.</li>
+                        <li>Popular Foods: Tacos, tamales, enchiladas, and mole</li>
+                        <li>Famous People: Frida Kahlo, Vicente Fernández, and Guillermo del Toro.</li>
+                    </ul>
+                    <p class="text">For more information check the video section!</p>
+                </div>
+            </section>
+            <section class="section" id="vid">
+                <iframe 
+                    width="560" 
+                    height="315" 
+                    src="https://www.youtube.com/embed/yFC9nWo4zDU" 
+                    title="Argentina YouTube Video" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                    referrerpolicy="strict-origin-when-cross-origin" 
+                    allowfullscreen>
+                </iframe>
+                <iframe 
+                    width="560" 
+                    height="315" 
+                    src= "https://www.youtube.com/embed/U-utHvuZlV4" 
+                    title="Mexico YouTube Video"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                    referrerpolicy="strict-origin-when-cross-origin" 
+                    allowfullscreen>
+                </iframe>
+            </section>
+            <section class="table" id="comp">
+                <div>
+                    <h2>Argentina vs. Mexico Population Comparison</h2>
+                    <p class="body center">*Data pulled from World Bank*</p>
+                    <tableau-viz
+                        id="tableauChart"
+                        src="https://public.tableau.com/views/PopulationComparisonArgentinaandMexico/PopulationComparison"
+                        toolbar="bottom"
+                        width="100%"
+                        height="850">
+                    </tableau-viz>
+                </div>
+            </section>
+            <script
+                type="module"
+                src="https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js">
+            </script>
+            <section class="game" id="game">
+                <h2>Test Your Knowledge!</h2>
+                <p class="center">Ready to test what you've learned about Argentina and Mexico?</p>
+                <div class="center">
+                    <a class="menustyle" href="game.html">Click here to play!</a>
+                </div>
+            </section>
+        </div>
+        <footer>
+            <div class="footer">
+            <p>Copyright &copy; Ashley Garcias' Website 2026</p>
+            </div>
+        </footer>
+    </body>
+</html>

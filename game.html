@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Argentina vs. Mexico Trivia</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            background-color: #2F170F;
+            font-family: Arial, Helvetica, sans-serif;
+            color: white;
+        }
+        .game-container {
+            width: 90%;
+            max-width: 800px;
+            margin: 40px auto;
+            text-align: center;
+        }
+        h1 {
+            color: #E6A756;
+            font-size: 36px;
+        }
+        .intro {
+            font-size: 18px;
+            line-height: 1.6;
+        }
+        .game-box {
+            background-color: #F5F5F5;
+            color: #2F170F;
+            padding: 30px;
+            border-radius: 12px;
+            margin-top: 30px;
+        }
+        #progress {
+            font-weight: bold;
+        }
+        #question {
+            font-size: 24px;
+            margin-bottom: 25px;
+        }
+        #answers {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        #answers button {
+            padding: 15px;
+            background-color: #2F170F;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        #answers button:hover:not(:disabled) {
+            background-color: #805339;
+        }
+        #answers button:disabled {
+            cursor: default;
+        }
+        #feedback {
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        #funFact {
+            display: none;
+            background-color: #E6A756;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 8px;
+        }
+        #funFact h3 {
+            margin-top: 0;
+        }
+        #factText {
+            line-height: 1.6;
+        }
+        #nextButton {
+            display: none;
+            background-color: #2F170F;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 20px auto;
+        }
+        #nextButton:hover {
+            background-color: #805339;
+        }
+        #score {
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 30px;
+            color: #E6A756;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <h1>Argentina vs. Mexico Trivia!</h1>
+        <p class="intro">Test your knowledge of Argentina and Mexico! Explore their food, landmarks, history, and famous people.</p>
+        <div class="game-box">
+            <p id="progress">Question 1 of 10</p>
+            <h2 id="question">Your question will appear here.</h2>
+            <div id="answers"></div>
+            <p id="feedback" aria-live="polite"></p>
+            <div id="funFact">
+                <h3>Did You Know?</h3>
+                <p id="factText"></p>
+            </div>
+            <button id="nextButton" type="button">Next Question</button>
+            <p id="score">Score: 0</p>
+        </div>
+        <a href="heritage.html" class="back-link">Back to Argentina & Mexico</a>
+    </div>
+    <script>
+        const questions = [
+            {
+                question: "What is the capital of Argentina?",
+                answers: ["Rosario", "Buenos Aires", "Mendoza", "Córdoba"],
+                correct: 1,
+                fact: "Buenos Aires is home to Avenida 9 de Julio, an avenue famous for its impressive width."
+            },
+            {
+                question: "Which famous Mexican landmark was built by the Maya?",
+                answers: ["The Obelisk", "Perito Moreno Glacier", "Chichén Itzá", "Iguazú Falls"],
+                correct: 2,
+                fact: "Chichén Itzá's El Castillo pyramid has 365 steps when its four stairways and top platform are counted together."
+            },
+            {
+                question: "Which of these foods is especially associated with Argentina?",
+                answers: ["Sushi", "Asado", "Pho", "Pad Thai"],
+                correct: 1,
+                fact: "An Argentine asado is often a social gathering, with food cooked on a grill called a parrilla."
+            },
+            {
+                question: "Which famous Mexican artist is known for her self-portraits?",
+                answers: ["Frida Kahlo", "Anya Taylor-Joy", "Shakira", "Eva Perón"],
+                correct: 0,
+                fact: "Frida Kahlo's childhood home, Casa Azul, is now a museum in Mexico City."
+            },
+            {
+                question: "Which country has the larger population?",
+                answers: ["Argentina", "Mexico", "Both are equal", "Neither"],
+                correct: 1,
+                fact: "Mexico has 32 federal entities: 31 states and Mexico City."
+            },
+            {
+                question: "Which famous glacier is located in Argentina?",
+                answers: ["Vatnajökull", "Perito Moreno", "Athabasca", "Fox Glacier"],
+                correct: 1,
+                fact: "Perito Moreno Glacier is famous for dramatic ice-calving events, when large pieces of ice break into the water."
+            },
+            {
+                question: "Which traditional Mexican food is made using masa dough and often steamed in a wrapper?",
+                answers: ["Empanadas", "Asado", "Tamales", "Dulce de leche"],
+                correct: 2,
+                fact: "Tamales have been prepared in Mesoamerica for thousands of years, long before European colonization."
+            },
+            {
+                question: "Which famous soccer player is from Argentina?",
+                answers: ["Cristiano Ronaldo", "Neymar", "Lionel Messi", "Kylian Mbappé"],
+                correct: 2,
+                fact: "Messi joined FC Barcelona's youth academy when he was 13 years old."
+            },
+            {
+                question: "Which Mexican filmmaker directed The Shape of Water?",
+                answers: ["Alfonso Cuarón", "Guillermo del Toro", "Alejandro Iñárritu", "Pedro Almodóvar"],
+                correct: 1,
+                fact: "Guillermo del Toro won Academy Awards for directing and producing The Shape of Water."
+            },
+            {
+                question: "Which Argentine-born religious leader became pope in 2013?",
+                answers: ["Pope Benedict XVI", "Pope John Paul II", "Pope Francis", "Pope Leo XIII"],
+                correct: 2,
+                fact: "Pope Francis was the first pope from the Americas and the first Jesuit pope."
+            }
+        ];
+        let currentQuestion = 0;
+        let score = 0;
+        const questionElement = document.getElementById("question");
+        const answersElement = document.getElementById("answers");
+        const feedbackElement = document.getElementById("feedback");
+        const funFactElement = document.getElementById("funFact");
+        const factTextElement = document.getElementById("factText");
+        const nextButton = document.getElementById("nextButton");
+        const scoreElement = document.getElementById("score");
+        const progressElement = document.getElementById("progress");
+        function showQuestion() {
+            const current = questions[currentQuestion];
+            questionElement.textContent = current.question;
+            progressElement.textContent = `Question ${currentQuestion + 1} of ${questions.length}`;
+            answersElement.innerHTML = "";
+            feedbackElement.textContent = "";
+            funFactElement.style.display = "none";
+            nextButton.style.display = "none";
+            current.answers.forEach((answer, index) => {
+                const button = document.createElement("button");
+                button.type = "button";
+                button.textContent = answer;
+                button.addEventListener("click", () => {
+                    checkAnswer(index);
+                });
+                answersElement.appendChild(button);
+            });
+        }
+        function checkAnswer(selectedAnswer) {
+            const current = questions[currentQuestion];
+            const buttons = answersElement.querySelectorAll("button");
+            buttons.forEach(button => {
+                button.disabled = true;
+            });
+            if (selectedAnswer === current.correct) {
+                score++;
+                feedbackElement.textContent = "Correct! Great job!";
+                feedbackElement.style.color = "green";
+            } else {
+                feedbackElement.textContent = `Not quite! The correct answer is ${current.answers[current.correct]}.`;
+                feedbackElement.style.color = "darkred";
+            }
+            buttons[current.correct].style.backgroundColor = "#39734C";
+            if (selectedAnswer !== current.correct) {
+                buttons[selectedAnswer].style.backgroundColor = "#A94442";
+            }
+            factTextElement.textContent = current.fact;
+            funFactElement.style.display = "block";
+            scoreElement.textContent = `Score: ${score}`;
+            nextButton.style.display = "block";
+            if (currentQuestion === questions.length - 1) {
+                nextButton.textContent = "See Results";
+            } else {
+                nextButton.textContent = "Next Question";
+            }
+        }
+        nextButton.addEventListener("click", () => {
+            if (currentQuestion >= questions.length) {
+                currentQuestion = 0;
+                score = 0;
+                scoreElement.textContent = "Score: 0";
+                showQuestion();
+                return;
+            }
+            currentQuestion++;
+            if (currentQuestion < questions.length) {
+                showQuestion();
+            } else {
+                showResults();
+            }
+        });
+        function showResults() {
+            progressElement.textContent = "Quiz Complete!";
+            questionElement.textContent = `You scored ${score} out of ${questions.length}!`;
+            answersElement.innerHTML = "";
+            feedbackElement.textContent = "";
+            funFactElement.style.display = "none";
+            scoreElement.textContent = "";
+            nextButton.textContent = "Play Again";
+            nextButton.style.display = "block";
+        }
+        showQuestion();
+    </script>
+</body>
+</html>
+
+
